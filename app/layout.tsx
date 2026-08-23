@@ -1,9 +1,19 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Sans_Condensed } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const plex = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-plex",
+});
+
+const plexCond = IBM_Plex_Sans_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-plex-cond",
+});
 
 export const metadata: Metadata = {
   title:
@@ -108,7 +118,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" className={inter.className}>
+    <html lang="es" className={`${plex.variable} ${plexCond.variable}`}>
       <head>
         <link rel="canonical" href="https://torhanningenieriasas.com" />
         <link
@@ -166,7 +176,7 @@ export default function RootLayout({
         <meta name="msapplication-TileColor" content="#0d1b2a" />
         <meta name="theme-color" content="#0d1b2a" />
       </head>
-      <body className={inter.className}>
+      <body className="font-sans">
         {children}
         <script
           type="application/ld+json"

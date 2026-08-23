@@ -1,17 +1,16 @@
-import Navbar from "../components/Navbar"
-import Hero from "../components/Hero"
-import About from "../components/About"
-import Services from "../components/Services"
-import Benefits from "../components/Benefits"
-import Timeline from "../components/Timeline"
-import Team from "../components/Team"
-import ClientsSlider from "../components/ClientsSlider"
-import TestimonialsSlider from "../components/TestimonialsSlider"
-import ContactForm from "../components/ContactForm"
-import Footer from "../components/Footer"
-import Gallery from "@/components/Gallery"
-import WhatsAppButton from "@/components/WhatsAppButton"
-
+import Navbar from "../components/Navbar";
+import Hero from "../components/Hero";
+import About from "../components/About";
+import Services from "../components/Services";
+import Benefits from "../components/Benefits";
+import Timeline from "../components/Timeline";
+import Team from "../components/Team";
+import ClientsSlider from "../components/ClientsSlider";
+import TestimonialsSlider from "../components/TestimonialsSlider";
+import ContactForm from "../components/ContactForm";
+import Footer from "../components/Footer";
+import Gallery from "@/components/Gallery";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 export default function Home() {
   return (
@@ -32,5 +31,5 @@ export default function Home() {
       </div>
       <WhatsAppButton />
     </div>
-  )
+  );
 }
