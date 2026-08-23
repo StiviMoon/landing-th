@@ -45,7 +45,7 @@ export default function TestimonialsSlider() {
   return (
     <section
       id="testimonios"
-      className="py-20 md:py-28 bg-background"
+      className="section-y bg-background"
       aria-label="Testimonios de clientes de Torhann Ingeniería en Colombia"
     >
       <div className="container mx-auto px-4">
@@ -58,8 +58,8 @@ export default function TestimonialsSlider() {
           integral.
         </SectionHeading>
 
-        <div className="max-w-3xl border border-primary/12 bg-light p-6 md:p-10">
-          <blockquote className="min-h-[8.5rem] text-base md:text-lg text-primary leading-relaxed">
+        <div className="max-w-3xl border border-primary/12 bg-light p-4 md:p-10">
+          <blockquote className="min-h-[7rem] md:min-h-[8.5rem] text-sm md:text-lg text-primary leading-relaxed">
             {current.comment}
           </blockquote>
           <footer className="mt-6 border-t border-primary/10 pt-4">
@@ -98,7 +98,7 @@ export default function TestimonialsSlider() {
                 <button
                   key={t.name}
                   type="button"
-                  className={`h-2 w-6 ${
+                  className={`min-h-6 min-w-8 h-2 w-6 ${
                     index === currentSlide ? "bg-highlight" : "bg-primary/20"
                   }`}
                   aria-label={`Ver testimonio de ${t.name}`}

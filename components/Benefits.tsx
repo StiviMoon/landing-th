@@ -13,7 +13,7 @@ export default function Benefits() {
   return (
     <section
       id="beneficios"
-      className="py-20 md:py-24 bg-primary text-light blueprint-grid"
+      className="section-y bg-primary text-light"
       aria-label="Beneficios de trabajar con Torhann Ingeniería en Colombia"
     >
       <div className="container mx-auto px-4">

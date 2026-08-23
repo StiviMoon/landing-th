@@ -61,7 +61,7 @@ export default function Gallery() {
   }, [selectedImage, galleryImages.length]);
 
   return (
-    <section id="galeria" className="py-20 md:py-28 bg-background">
+    <section id="galeria" className="section-y bg-background">
       <div className="container mx-auto px-4">
         <SectionHeading
           index="06"

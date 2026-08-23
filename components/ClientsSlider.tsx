@@ -14,7 +14,7 @@ export default function ClientsSlider() {
   return (
     <section
       id="clientes"
-      className="py-20 md:py-24 bg-light"
+      className="section-y bg-light"
       aria-label="Clientes y aliados de Torhann Ingeniería en Colombia"
     >
       <div className="container mx-auto px-4">
@@ -33,7 +33,7 @@ export default function ClientsSlider() {
               <div
                 key={`${client.name}-${index}`}
                 className="flex-shrink-0 flex items-center justify-center border-r border-primary/10 px-10 py-8"
-                style={{ minWidth: "160px", height: "140px" }}
+                style={{ minWidth: "140px", height: "96px" }}
               >
                 <Image
                   src={client.logo}

@@ -89,7 +89,7 @@ export default function Services() {
   return (
     <section
       id="servicios"
-      className="py-20 md:py-28 bg-light"
+      className="section-y bg-light"
       aria-label="Servicios de ingeniería en Colombia"
     >
       <div className="container mx-auto px-4">
@@ -114,7 +114,7 @@ export default function Services() {
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
-              <article key={service.title} className="bg-light p-6 md:p-8">
+              <article key={service.title} className="bg-light p-5 md:p-8">
                 <div className="flex items-center justify-between mb-5">
                   <Icon
                     className="h-5 w-5 text-highlight"
@@ -146,7 +146,7 @@ export default function Services() {
           })}
         </section>
 
-        <section className="border border-primary/12 bg-primary text-light p-8 md:p-12 blueprint-grid">
+        <section className="border border-primary/12 bg-primary text-light p-8 md:p-12">
           <h3 className="font-display text-2xl md:text-3xl font-semibold mb-3">
             ¿Necesitas una solución personalizada?
           </h3>

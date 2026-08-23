@@ -36,7 +36,7 @@ export default function About() {
   return (
     <section
       id="nosotros"
-      className="py-20 md:py-28 bg-background"
+      className="section-y bg-background"
       aria-label="Sobre Torhann Ingeniería S.A.S. en Colombia"
     >
       <div className="container mx-auto px-4">
@@ -56,25 +56,25 @@ export default function About() {
         </SectionHeading>
 
         <section
-          className="grid grid-cols-2 md:grid-cols-4 border border-primary/12 mb-16 md:mb-20"
+          className="grid grid-cols-2 md:grid-cols-4 mb-12 md:mb-20 divide-x divide-y md:divide-y-0 divide-primary/12 border border-primary/12"
           aria-label="Estadísticas de la empresa"
         >
           {stats.map((stat) => (
             <article
               key={stat.label}
-              className="p-5 md:p-8 border-primary/12 border-r last:border-r-0 odd:border-b md:odd:border-b-0 md:border-b-0 [&:nth-child(-n+2)]:border-b md:[&:nth-child(-n+2)]:border-b-0"
+              className="p-4 md:p-8"
             >
               <div className="font-display text-3xl md:text-4xl font-semibold text-primary tabular-nums">
                 {stat.number}
               </div>
-              <div className="mt-2 text-xs md:text-sm text-muted uppercase tracking-[0.12em]">
+              <div className="mt-2 text-[0.65rem] md:text-sm text-muted uppercase tracking-[0.08em] leading-snug">
                 {stat.label}
               </div>
             </article>
           ))}
         </section>
 
-        <section className="grid lg:grid-cols-2 gap-10 md:gap-16 items-start mb-16 md:mb-20">
+        <section className="grid lg:grid-cols-2 gap-8 md:gap-16 items-start mb-12 md:mb-20">
           <figure className="relative">
             <Image
               src="/equipo.png"

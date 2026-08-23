@@ -16,7 +16,10 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <Navbar />
-      <div className="pt-16">
+      <div
+        className="pb-[5.5rem] md:pb-8"
+        style={{ paddingTop: "calc(3.5rem + env(safe-area-inset-top))" }}
+      >
         <Hero />
         <About />
         <Services />

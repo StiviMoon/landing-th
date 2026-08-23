@@ -46,6 +46,8 @@
     @apply bg-background text-text antialiased;
     overflow-x: hidden;
     font-family: var(--font-sans);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
   }
 
   h1,
@@ -58,18 +60,14 @@
 }
 
 @layer components {
-  .blueprint-grid {
-    background-image:
-      linear-gradient(color-mix(in oklab, var(--color-light) 8%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in oklab, var(--color-light) 8%, transparent) 1px, transparent 1px);
-    background-size: 48px 48px;
+  .section-y {
+    padding-block: 2.75rem;
   }
 
-  .blueprint-grid-dark {
-    background-image:
-      linear-gradient(color-mix(in oklab, var(--color-primary) 8%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in oklab, var(--color-primary) 8%, transparent) 1px, transparent 1px);
-    background-size: 40px 40px;
+  @media (min-width: 768px) {
+    .section-y {
+      padding-block: 6rem;
+    }
   }
 
   .section-kicker {
@@ -136,9 +134,17 @@
 
   .input,
   .textarea {
-    @apply flex w-full rounded-none border bg-light px-3 py-2 text-sm placeholder:text-muted;
+    @apply flex w-full rounded-none border bg-light px-3 py-2 placeholder:text-muted;
+    font-size: 1rem;
     border-color: color-mix(in oklab, var(--color-primary) 18%, transparent);
     min-height: 2.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .input,
+    .textarea {
+      font-size: 0.875rem;
+    }
   }
 
   .input:focus,

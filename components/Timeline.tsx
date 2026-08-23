@@ -49,7 +49,7 @@ export default function Timeline() {
   return (
     <section
       id="trayectoria"
-      className="py-20 md:py-28 bg-light"
+      className="section-y bg-light"
       aria-label="Trayectoria de Torhann Ingeniería en Colombia"
     >
       <div className="container mx-auto px-4">

@@ -38,7 +38,7 @@ export default function Team() {
   return (
     <section
       id="equipo"
-      className="py-20 md:py-28 bg-primary"
+      className="section-y bg-primary"
       aria-label="Equipo de ingenieros en Colombia"
     >
       <div className="container mx-auto px-4">
@@ -57,7 +57,7 @@ export default function Team() {
           aria-label="Miembros del equipo"
         >
           {teamMembers.map((member) => (
-            <article key={member.name} className="bg-primary p-6 md:p-8">
+            <article key={member.name} className="bg-primary p-5 md:p-8">
               <div className="relative w-28 h-28 mb-5">
                 <Image
                   src={member.image}
@@ -102,28 +102,28 @@ export default function Team() {
           ))}
         </section>
 
-        <dl className="mt-12 grid grid-cols-3 gap-4 max-w-xl border-t border-light/15 pt-8">
+        <dl className="mt-10 grid grid-cols-3 gap-2 md:gap-4 max-w-xl border-t border-light/15 pt-6 md:pt-8">
           <div>
-            <dt className="text-[0.6875rem] uppercase tracking-[0.14em] text-light/50">
+            <dt className="text-[0.6rem] md:text-[0.6875rem] uppercase tracking-[0.08em] text-light/50 leading-tight">
               Años combinados
             </dt>
-            <dd className="font-display text-2xl font-semibold text-light mt-1">
+            <dd className="font-display text-lg md:text-2xl font-semibold text-light mt-1">
               14+
             </dd>
           </div>
           <div>
-            <dt className="text-[0.6875rem] uppercase tracking-[0.14em] text-light/50">
+            <dt className="text-[0.6rem] md:text-[0.6875rem] uppercase tracking-[0.08em] text-light/50 leading-tight">
               Proyectos
             </dt>
-            <dd className="font-display text-2xl font-semibold text-light mt-1">
+            <dd className="font-display text-lg md:text-2xl font-semibold text-light mt-1">
               50+
             </dd>
           </div>
           <div>
-            <dt className="text-[0.6875rem] uppercase tracking-[0.14em] text-light/50">
+            <dt className="text-[0.6rem] md:text-[0.6875rem] uppercase tracking-[0.08em] text-light/50 leading-tight">
               Compromiso
             </dt>
-            <dd className="font-display text-2xl font-semibold text-light mt-1">
+            <dd className="font-display text-lg md:text-2xl font-semibold text-light mt-1">
               100%
             </dd>
           </div>
