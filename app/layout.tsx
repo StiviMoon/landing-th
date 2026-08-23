@@ -49,30 +49,38 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
   openGraph: {
     type: "website",
     locale: "es_CO",
     url: "https://torhanningenieriasas.com",
     siteName: "Torhann Ingeniería S.A.S.",
-    title: "Torhann Ingeniería S.A.S. - Servicios de Ingeniería en Colombia",
+    title: "Torhann Ingeniería S.A.S.",
     description:
-      "Empresa líder en servicios de ingeniería civil, ambiental y agroindustrial en Colombia. Consultoría técnica especializada con estándares internacionales.",
+      "Ingeniería civil, ambiental y agroindustrial en Colombia. Consultoría y ejecución con estándares internacionales.",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Torhann Ingeniería S.A.S. - Servicios de Ingeniería en Colombia",
+        alt: "Torhann Ingeniería S.A.S. — ingeniería civil, ambiental y agroindustrial en Colombia",
+        type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Torhann Ingeniería S.A.S. - Servicios de Ingeniería en Colombia",
+    title: "Torhann Ingeniería S.A.S.",
     description:
-      "Empresa líder en servicios de ingeniería civil, ambiental y agroindustrial en Colombia. Consultoría técnica especializada.",
+      "Ingeniería civil, ambiental y agroindustrial en Colombia. Consultoría y ejecución con estándares internacionales.",
     images: ["/og-image.jpg"],
-    creator: "@TorhannIngenieria",
   },
   robots: {
     index: true,
@@ -85,12 +93,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {
-    google: "tu-codigo-verificacion-google",
-    yandex: "tu-codigo-verificacion-yandex",
-    yahoo: "tu-codigo-verificacion-yahoo",
-  },
-  category: "business",
   classification: "Engineering Services",
   other: {
     "geo.region": "CO",
@@ -116,6 +118,7 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover" as const,
+  themeColor: "#0d1b2a",
 };
 
 export default function RootLayout({
@@ -159,25 +162,6 @@ export default function RootLayout({
         <meta name="msapplication-navbutton-color" content="#0d1b2a" />
         <meta name="apple-mobile-web-app-status-bar-style" content="#0d1b2a" />
         <link rel="manifest" href="/manifest.json" />
-        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link
-          rel="apple-touch-icon"
-          sizes="180x180"
-          href="/apple-touch-icon.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="32x32"
-          href="/favicon-32x32.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="16x16"
-          href="/favicon-16x16.png"
-        />
         <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#0d1b2a" />
         <meta name="msapplication-TileColor" content="#0d1b2a" />
         <meta name="theme-color" content="#0d1b2a" />
