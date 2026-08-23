@@ -61,12 +61,32 @@
 
 @layer components {
   .section-y {
-    padding-block: 2.75rem;
+    padding-block: 4.5rem;
   }
 
   @media (min-width: 768px) {
     .section-y {
-      padding-block: 6rem;
+      padding-block: 7.5rem;
+    }
+  }
+
+  .logo-marquee {
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+  }
+
+  .logo-track {
+    animation: scroll-left 42s linear infinite;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .logo-marquee:hover .logo-track {
+      animation-play-state: paused;
     }
   }
 
@@ -208,11 +228,12 @@
   }
 
   .animate-scroll {
-    animation: scroll-left 32s linear infinite;
+    animation: scroll-left 42s linear infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .animate-scroll {
+    .animate-scroll,
+    .logo-track {
       animation: none;
     }
   }

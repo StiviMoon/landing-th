@@ -16,7 +16,7 @@ export default function SectionHeading({
   invert = false,
 }: SectionHeadingProps) {
   return (
-    <header className="mb-8 md:mb-16 max-w-3xl">
+    <header className="mb-10 md:mb-14 max-w-3xl">
       <p className={`section-kicker mb-4 ${invert ? "text-highlight" : ""}`}>
         <span className="tabular-nums tracking-[0.22em]">{index}</span>
         {kicker}

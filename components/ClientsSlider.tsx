@@ -5,45 +5,49 @@ import SectionHeading from "./SectionHeading";
 
 export default function ClientsSlider() {
   const clients = [
-    { name: "Agro", logo: "/agro.png" },
+    { name: "Agrosolar", logo: "/agro.png" },
     { name: "Pilis", logo: "/pill.png" },
-    { name: "T", logo: "/logo.png" },
-    { name: "Pan", logo: "/pan.jpg" },
+    { name: "Almopan", logo: "/pan.jpg" },
   ];
+
+  const row = (dup: boolean) =>
+    clients.map((client) => (
+      <div
+        key={`${client.name}-${dup ? "b" : "a"}`}
+        className="flex h-24 md:h-28 w-44 md:w-52 shrink-0 items-center justify-center px-6"
+      >
+        <Image
+          src={client.logo}
+          alt={dup ? "" : client.name}
+          width={160}
+          height={80}
+          className="max-h-14 md:max-h-16 w-auto object-contain opacity-70"
+        />
+      </div>
+    ));
 
   return (
     <section
       id="clientes"
-      className="section-y bg-light"
+      className="py-14 md:py-20 bg-light border-y border-primary/10"
       aria-label="Clientes y aliados de Torhann Ingeniería en Colombia"
     >
       <div className="container mx-auto px-4">
         <SectionHeading
           index="07"
           kicker="Aliados"
-          title="Clientes y aliados"
+          title="Quienes confían en el trabajo"
         >
-          Organizaciones públicas y privadas a nivel nacional, incluyendo
-          entidades gubernamentales y empresas del sector.
+          Empresas del sector agroindustrial y de alimentos con las que hemos
+          ejecutado consultoría, planta y procesos.
         </SectionHeading>
 
-        <div className="relative overflow-hidden border border-primary/12">
-          <div className="flex w-max animate-scroll">
-            {[...clients, ...clients].map((client, index) => (
-              <div
-                key={`${client.name}-${index}`}
-                className="flex-shrink-0 flex items-center justify-center border-r border-primary/10 px-10 py-8"
-                style={{ minWidth: "140px", height: "96px" }}
-              >
-                <Image
-                  src={client.logo}
-                  alt={client.name}
-                  width={120}
-                  height={80}
-                  className="object-contain max-h-16 w-auto grayscale"
-                />
-              </div>
-            ))}
+        <div className="logo-marquee relative overflow-hidden">
+          <div className="logo-track flex w-max items-center">
+            <div className="flex">{row(false)}</div>
+            <div className="flex" aria-hidden="true">
+              {row(true)}
+            </div>
           </div>
         </div>
       </div>

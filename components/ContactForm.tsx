@@ -133,8 +133,8 @@ export default function ContactForm() {
           ejecutable en Colombia.
         </SectionHeading>
 
-        <div className="grid lg:grid-cols-2 gap-px bg-primary/12 border border-primary/12 max-w-6xl">
-          <section className="bg-light p-4 md:p-10 order-2 lg:order-1">
+        <div className="grid lg:grid-cols-2 max-w-6xl mx-auto gap-8 lg:gap-16 items-start">
+          <section className="order-2 lg:order-1">
             <ul className="space-y-6">
               {contactInfo.map((info) => {
                 const Icon = info.icon;
@@ -171,16 +171,16 @@ export default function ContactForm() {
             </aside>
           </section>
 
-          <section className="bg-background p-4 md:p-10 order-1 lg:order-2">
+          <section className="order-1 lg:order-2 border border-primary/12 bg-background p-6 md:p-10">
             <h3 className="font-display text-xl md:text-2xl font-semibold text-primary mb-2">
               Solicitar cotización
             </h3>
-            <p className="text-sm text-muted mb-6">
+            <p className="text-sm text-muted mb-8 max-w-md">
               Completa los datos y se abre WhatsApp con el mensaje ya redactado
               hacia +57 314 817 6370.
             </p>
-            <form onSubmit={handleSubmit} noValidate>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-primary mb-1">
                     Nombre completo
@@ -261,7 +261,7 @@ export default function ContactForm() {
                 </p>
               </div>
 
-              <button type="submit" className="btn btn-primary btn-lg w-full">
+              <button type="submit" className="btn btn-primary btn-lg w-full mt-4">
                 Enviar por WhatsApp
               </button>
               <p
