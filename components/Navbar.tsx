@@ -46,7 +46,7 @@ export default function Navbar() {
             ))}
           </div>
 
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <Link href="#contacto" className="btn btn-primary btn-sm">
               Contáctanos
             </Link>

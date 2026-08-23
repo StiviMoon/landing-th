@@ -1,4 +1,5 @@
 import Image from "next/image";
+import SectionHeading from "./SectionHeading";
 
 export default function Team() {
   const teamMembers = [
@@ -37,123 +38,98 @@ export default function Team() {
   return (
     <section
       id="equipo"
-      className="py-16 md:py-20 bg-primary"
+      className="py-20 md:py-28 bg-primary"
       aria-label="Equipo de ingenieros en Colombia"
     >
       <div className="container mx-auto px-4">
-        <header className="text-center mb-12 md:mb-16">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-light mb-3 md:mb-4 leading-tight">
-            Nuestro Equipo de <span className="text-highlight">Ingenieros</span>{" "}
-            en Colombia
-          </h2>
-          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed px-2">
-            Profesionales altamente calificados con experiencia
-            interdisciplinaria comprometidos con la excelencia en cada proyecto
-            en <strong>Colombia</strong>.
-          </p>
-        </header>
+        <SectionHeading
+          index="05"
+          kicker="Equipo"
+          invert
+          title="Ingenieros en Colombia"
+        >
+          Profesionales interdisciplinarios comprometidos con la excelencia en
+          cada proyecto.
+        </SectionHeading>
 
         <section
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto"
+          className="grid grid-cols-1 md:grid-cols-2 gap-px bg-light/10 border border-light/10 max-w-5xl"
           aria-label="Miembros del equipo"
         >
-          {teamMembers.map((member, index) => (
-            <article
-              key={index}
-              className="card p-6 md:p-8 text-center hover:shadow-xl transition-shadow duration-300"
-            >
-              <header className="mb-4 md:mb-6">
-                <div className="relative w-24 h-24 md:w-32 md:h-32 mx-auto mb-4 md:mb-6">
-                  <Image
-                    src={member.image || "/placeholder.svg"}
-                    alt={`${member.name} - ${member.position} en Torhann Ingeniería Colombia`}
-                    fill
-                    className="rounded-full object-cover shadow-lg"
-                    style={{ objectPosition: "center top" }}
-                    title={`${member.name} - ${member.position}`}
-                  />
-                </div>
-                <h3 className="text-lg md:text-xl font-bold text-primary mb-2 leading-tight">
-                  {member.name}
-                </h3>
-                <p className="text-highlight font-semibold mb-3 md:mb-4 text-sm md:text-base">
-                  {member.position}
-                </p>
-              </header>
-
-              <div className="mb-4 md:mb-6">
-                <p className="text-muted-foreground text-xs md:text-sm leading-relaxed mb-3 md:mb-4">
-                  {member.description}
-                </p>
-
-                {/* Expertise Tags */}
-                <div className="flex flex-wrap justify-center gap-2 mb-3 md:mb-4">
-                  {member.expertise.map((skill, skillIndex) => (
-                    <span
-                      key={skillIndex}
-                      className="inline-block bg-highlight/10 text-highlight text-xs px-2 py-1 rounded-full border border-highlight/20"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Education & Experience */}
-                <div className="grid grid-cols-2 gap-3 md:gap-4 text-xs md:text-sm">
-                  <div className="text-center">
-                    <div className="font-semibold text-primary mb-1">
-                      Formación
-                    </div>
-                    <div className="text-muted-foreground">
-                      {member.education}
-                    </div>
-                  </div>
-                  <div className="text-center">
-                    <div className="font-semibold text-primary mb-1">
-                      Experiencia
-                    </div>
-                    <div className="text-muted-foreground">
-                      {member.experience}
-                    </div>
-                  </div>
-                </div>
+          {teamMembers.map((member) => (
+            <article key={member.name} className="bg-primary p-6 md:p-8">
+              <div className="relative w-28 h-28 mb-5">
+                <Image
+                  src={member.image}
+                  alt={`${member.name} - ${member.position} en Torhann Ingeniería Colombia`}
+                  fill
+                  className="object-cover"
+                  style={{ objectPosition: "center top" }}
+                />
               </div>
+              <h3 className="font-display text-xl font-semibold text-light">
+                {member.name}
+              </h3>
+              <p className="mt-1 text-sm text-highlight">{member.position}</p>
+              <p className="mt-4 text-sm text-light/75 leading-relaxed">
+                {member.description}
+              </p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {member.expertise.map((skill) => (
+                  <li
+                    key={skill}
+                    className="text-[0.6875rem] uppercase tracking-[0.08em] text-light/70 border border-light/20 px-2 py-1"
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+              <dl className="mt-5 grid grid-cols-2 gap-4 text-sm">
+                <div>
+                  <dt className="text-light/50 uppercase tracking-[0.12em] text-[0.6875rem]">
+                    Formación
+                  </dt>
+                  <dd className="text-light mt-1">{member.education}</dd>
+                </div>
+                <div>
+                  <dt className="text-light/50 uppercase tracking-[0.12em] text-[0.6875rem]">
+                    Experiencia
+                  </dt>
+                  <dd className="text-light mt-1">{member.experience}</dd>
+                </div>
+              </dl>
             </article>
           ))}
         </section>
 
-        {/* Team Stats */}
-        <section className="mt-12 md:mt-16 text-center">
-          <div className="bg-light/10 rounded-xl md:rounded-2xl p-6 md:p-8 backdrop-blur-sm">
-            <h3 className="text-xl md:text-2xl font-bold text-light mb-4 md:mb-6">
-              Experiencia <span className="text-gold">Consolidada</span> en
-              Colombia
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 text-sm md:text-base">
-              <div className="text-center">
-                <div className="text-2xl md:text-3xl font-bold text-gold mb-1">
-                  14+
-                </div>
-                <div className="text-light/90">Años Combinados</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl md:text-3xl font-bold text-gold mb-1">
-                  50+
-                </div>
-                <div className="text-light/90">Proyectos Exitosos</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl md:text-3xl font-bold text-gold mb-1">
-                  100%
-                </div>
-                <div className="text-light/90">Compromiso Colombia</div>
-              </div>
-            </div>
+        <dl className="mt-12 grid grid-cols-3 gap-4 max-w-xl border-t border-light/15 pt-8">
+          <div>
+            <dt className="text-[0.6875rem] uppercase tracking-[0.14em] text-light/50">
+              Años combinados
+            </dt>
+            <dd className="font-display text-2xl font-semibold text-light mt-1">
+              14+
+            </dd>
           </div>
-        </section>
+          <div>
+            <dt className="text-[0.6875rem] uppercase tracking-[0.14em] text-light/50">
+              Proyectos
+            </dt>
+            <dd className="font-display text-2xl font-semibold text-light mt-1">
+              50+
+            </dd>
+          </div>
+          <div>
+            <dt className="text-[0.6875rem] uppercase tracking-[0.14em] text-light/50">
+              Compromiso
+            </dt>
+            <dd className="font-display text-2xl font-semibold text-light mt-1">
+              100%
+            </dd>
+          </div>
+        </dl>
       </div>
 
-      {/* Schema.org Person Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -181,17 +157,9 @@ export default function Team() {
                     "Normativas ISO",
                     "Análisis Financiero",
                   ],
-                  alumniOf: {
-                    "@type": "EducationalOrganization",
-                    name: "Universidad Colombiana",
-                  },
                   worksFor: {
                     "@type": "Organization",
                     name: "Torhann Ingeniería S.A.S.",
-                  },
-                  address: {
-                    "@type": "PostalAddress",
-                    addressCountry: "CO",
                   },
                 },
               },
@@ -210,17 +178,9 @@ export default function Team() {
                     "Gestión de Cuencas",
                     "Proyectos Públicos",
                   ],
-                  alumniOf: {
-                    "@type": "EducationalOrganization",
-                    name: "Universidad Colombiana",
-                  },
                   worksFor: {
                     "@type": "Organization",
                     name: "Torhann Ingeniería S.A.S.",
-                  },
-                  address: {
-                    "@type": "PostalAddress",
-                    addressCountry: "CO",
                   },
                 },
               },

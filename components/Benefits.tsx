@@ -1,4 +1,4 @@
-import { CheckCircle } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 
 export default function Benefits() {
   const benefits = [
@@ -13,33 +13,35 @@ export default function Benefits() {
   return (
     <section
       id="beneficios"
-      className="py-16 md:py-20 bg-primary text-light"
+      className="py-20 md:py-24 bg-primary text-light blueprint-grid"
       aria-label="Beneficios de trabajar con Torhann Ingeniería en Colombia"
     >
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 md:mb-4 leading-tight">
-            Beneficios de Trabajar con Nosotros
-          </h2>
-          <p className="text-base md:text-lg text-light/90 max-w-2xl mx-auto leading-relaxed px-2">
-            Resultados garantizados con soporte 24/7 y compromiso con la
-            excelencia en cada proyecto.
-          </p>
-        </div>
+        <SectionHeading
+          index="03"
+          kicker="Beneficios"
+          invert
+          title="Por qué trabajar con nosotros"
+        >
+          Resultados con soporte permanente y compromiso con la excelencia en
+          cada proyecto.
+        </SectionHeading>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto">
+        <ol className="grid grid-cols-1 md:grid-cols-2 gap-px bg-light/10 border border-light/10">
           {benefits.map((benefit, index) => (
-            <div
-              key={index}
-              className="flex items-start space-x-3 md:space-x-4"
+            <li
+              key={benefit}
+              className="bg-primary/80 p-5 md:p-6 flex gap-4"
             >
-              <CheckCircle className="h-5 w-5 md:h-6 md:w-6 text-success flex-shrink-0 mt-0.5" />
-              <p className="text-sm md:text-lg text-light/90 leading-relaxed">
+              <span className="font-display text-highlight tabular-nums text-sm tracking-[0.12em]">
+                0{index + 1}
+              </span>
+              <p className="text-sm md:text-base text-light/90 leading-relaxed">
                 {benefit}
               </p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

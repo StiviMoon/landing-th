@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import SectionHeading from "./SectionHeading";
 
 export default function ClientsSlider() {
   const clients = [
@@ -13,34 +14,33 @@ export default function ClientsSlider() {
   return (
     <section
       id="clientes"
-      className="py-16 md:py-20 bg-background"
+      className="py-20 md:py-24 bg-light"
       aria-label="Clientes y aliados de Torhann Ingeniería en Colombia"
     >
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-primary mb-3 md:mb-4 leading-tight">
-            Clientes y Aliados
-          </h2>
-          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed px-2">
-            Trabajamos con organizaciones públicas y privadas a nivel nacional,
-            incluyendo entidades gubernamentales y empresas del sector.
-          </p>
-        </div>
+        <SectionHeading
+          index="07"
+          kicker="Aliados"
+          title="Clientes y aliados"
+        >
+          Organizaciones públicas y privadas a nivel nacional, incluyendo
+          entidades gubernamentales y empresas del sector.
+        </SectionHeading>
 
-        <div className="relative overflow-hidden">
-          <div className="flex w-max animate-scroll space-x-6 md:space-x-8 lg:space-x-12">
+        <div className="relative overflow-hidden border border-primary/12">
+          <div className="flex w-max animate-scroll">
             {[...clients, ...clients].map((client, index) => (
               <div
-                key={index}
-                className="flex-shrink-0 flex items-center justify-center"
-                style={{ minWidth: "150px", height: "200px" }}
+                key={`${client.name}-${index}`}
+                className="flex-shrink-0 flex items-center justify-center border-r border-primary/10 px-10 py-8"
+                style={{ minWidth: "160px", height: "140px" }}
               >
                 <Image
                   src={client.logo}
                   alt={client.name}
                   width={120}
                   height={80}
-                  className="object-contain max-w-full max-h-full rounded-lg md:rounded-xl"
+                  className="object-contain max-h-16 w-auto grayscale"
                 />
               </div>
             ))}

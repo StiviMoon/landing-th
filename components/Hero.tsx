@@ -21,7 +21,7 @@ export default function Hero() {
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-linear-to-t from-primary via-primary/40 to-primary/20"
+        className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-primary/20"
         aria-hidden="true"
       />
 

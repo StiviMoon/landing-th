@@ -1,11 +1,12 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import Image from "next/image"
-import { X } from "lucide-react"
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 
 export default function Gallery() {
-  const [selectedImage, setSelectedImage] = useState<number | null>(null)
+  const [selectedImage, setSelectedImage] = useState<number | null>(null);
 
   const galleryImages = [
     {
@@ -14,7 +15,6 @@ export default function Gallery() {
       title: "Levantamiento Topográfico",
     },
     {
-       
       src: "/rio.jpeg",
       alt: "Ingenieros de Torhann supervisando obra civil",
       title: "Supervisión de Obras",
@@ -35,112 +35,118 @@ export default function Gallery() {
       title: "Control de Calidad",
     },
     {
-      
       src: "/charla.jpeg",
       alt: "Capacitación empresarial en normativas técnicas",
       title: "Capacitación Técnica",
     },
-  ]
+  ];
 
-  const openModal = (index: number) => {
-    setSelectedImage(index)
-  }
-
-  const closeModal = () => {
-    setSelectedImage(null)
-  }
-
-  const nextImage = () => {
-    if (selectedImage !== null) {
-      setSelectedImage((selectedImage + 1) % galleryImages.length)
-    }
-  }
-
-  const prevImage = () => {
-    if (selectedImage !== null) {
-      setSelectedImage((selectedImage - 1 + galleryImages.length) % galleryImages.length)
-    }
-  }
+  useEffect(() => {
+    if (selectedImage === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedImage(null);
+      if (e.key === "ArrowRight") {
+        setSelectedImage((i) =>
+          i === null ? i : (i + 1) % galleryImages.length
+        );
+      }
+      if (e.key === "ArrowLeft") {
+        setSelectedImage((i) =>
+          i === null ? i : (i - 1 + galleryImages.length) % galleryImages.length
+        );
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedImage, galleryImages.length]);
 
   return (
-    <section id="galeria" className="py-16 md:py-20 bg-background">
+    <section id="galeria" className="py-20 md:py-28 bg-background">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-primary mb-3 md:mb-4 leading-tight">
-            Nuestro Trabajo en Acción
-          </h2>
-          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed px-2">
-            Conoce de cerca cómo nuestro equipo desarrolla proyectos de ingeniería con los más altos estándares de
-            calidad y profesionalismo.
-          </p>
-        </div>
+        <SectionHeading
+          index="06"
+          kicker="Galería"
+          title="Nuestro trabajo en acción"
+        >
+          Cómo el equipo desarrolla proyectos de ingeniería con estándares de
+          calidad y profesionalismo.
+        </SectionHeading>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-primary/12 border border-primary/12">
           {galleryImages.map((image, index) => (
-            <div
-              key={index}
-              className="relative group cursor-pointer overflow-hidden rounded-lg md:rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
-              onClick={() => openModal(index)}
+            <button
+              key={image.src}
+              type="button"
+              className="relative text-left bg-primary group min-h-[12rem]"
+              onClick={() => setSelectedImage(index)}
             >
               <div className="aspect-[4/3] relative">
                 <Image
-                  src={image.src || "/placeholder.svg"}
+                  src={image.src}
                   alt={image.alt}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="object-cover"
                 />
-                <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-300"></div>
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary/80 to-transparent p-3 md:p-4">
-                  <h3 className="text-light font-semibold text-sm md:text-lg leading-tight">{image.title}</h3>
-                </div>
+                <div className="absolute inset-0 bg-primary/30" />
+                <h3 className="absolute bottom-0 left-0 right-0 p-4 font-display text-light text-sm md:text-base">
+                  {image.title}
+                </h3>
               </div>
-            </div>
+            </button>
           ))}
         </div>
 
-        {/* Modal */}
         {selectedImage !== null && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary/90 backdrop-blur-sm p-4">
-            <div className="relative max-w-4xl max-h-[90vh] mx-auto w-full">
-              <button
-                onClick={closeModal}
-                className="absolute -top-8 md:-top-12 right-0 text-light hover:text-gold transition-colors z-10"
-              >
-                <X className="h-6 w-6 md:h-8 md:w-8" />
-              </button>
-              <div className="relative">
-                <Image
-                  src={galleryImages[selectedImage].src || "/placeholder.svg"}
-                  alt={galleryImages[selectedImage].alt}
-                  width={800}
-                  height={600}
-                  className="rounded-lg md:rounded-xl max-h-[80vh] object-contain w-full"
-                />
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary/80 to-transparent p-4 md:p-6 rounded-b-lg md:rounded-b-xl">
-                  <h3 className="text-light font-bold text-lg md:text-xl mb-1 md:mb-2 leading-tight">{galleryImages[selectedImage].title}</h3>
-                  <p className="text-light/90 text-xs md:text-sm leading-relaxed">{galleryImages[selectedImage].alt}</p>
-                </div>
-              </div>
-              <button
-                onClick={prevImage}
-                className="absolute left-2 md:left-4 top-1/2 transform -translate-y-1/2 text-light hover:text-gold transition-colors bg-primary/50 rounded-full p-2"
-              >
-                <svg className="h-6 w-6 md:h-8 md:w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <button
-                onClick={nextImage}
-                className="absolute right-2 md:right-4 top-1/2 transform -translate-y-1/2 text-light hover:text-gold transition-colors bg-primary/50 rounded-full p-2"
-              >
-                <svg className="h-6 w-6 md:h-8 md:w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-primary/92 p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label={galleryImages[selectedImage].title}
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedImage(null)}
+              className="absolute top-4 right-4 size-11 flex items-center justify-center text-light"
+              aria-label="Cerrar"
+            >
+              <X className="h-6 w-6" />
+            </button>
+            <Image
+              src={galleryImages[selectedImage].src}
+              alt={galleryImages[selectedImage].alt}
+              width={800}
+              height={600}
+              className="max-h-[80vh] object-contain w-full max-w-4xl"
+            />
+            <p className="absolute bottom-6 left-1/2 -translate-x-1/2 text-light text-sm max-w-xl text-center px-4">
+              {galleryImages[selectedImage].title}
+            </p>
+            <button
+              type="button"
+              onClick={() =>
+                setSelectedImage(
+                  (selectedImage - 1 + galleryImages.length) %
+                    galleryImages.length
+                )
+              }
+              className="absolute left-3 top-1/2 -translate-y-1/2 size-11 flex items-center justify-center text-light bg-primary/50"
+              aria-label="Anterior"
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setSelectedImage((selectedImage + 1) % galleryImages.length)
+              }
+              className="absolute right-3 top-1/2 -translate-y-1/2 size-11 flex items-center justify-center text-light bg-primary/50"
+              aria-label="Siguiente"
+            >
+              <ChevronRight className="h-6 w-6" />
+            </button>
           </div>
         )}
       </div>
     </section>
-  )
+  );
 }
