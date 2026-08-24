@@ -33,6 +33,21 @@ export default function Team() {
       education: "Ingeniero Civil",
       experience: "7+ años",
     },
+    {
+      name: "Gisell Alexa Roa Reyes",
+      position: "Directora técnica de operaciones",
+      description:
+        "Ingeniera agroindustrial. Diplomado en líder de implementación en ISO 22000. Dirige la operación técnica de los proyectos con foco en procesos, inocuidad y cumplimiento normativo.",
+      image: "/gisell.jpeg",
+      expertise: [
+        "Ingeniería Agroindustrial",
+        "ISO 22000",
+        "Operaciones técnicas",
+        "Sistemas de gestión",
+      ],
+      education: "Ingeniera agroindustrial",
+      experience: "4+ años",
+    },
   ];
 
   return (
@@ -53,7 +68,7 @@ export default function Team() {
         </SectionHeading>
 
         <section
-          className="grid grid-cols-1 md:grid-cols-2 gap-px bg-light/10 border border-light/10 max-w-5xl"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-light/10 border border-light/10 max-w-6xl"
           aria-label="Miembros del equipo"
         >
           {teamMembers.map((member) => (
@@ -108,7 +123,7 @@ export default function Team() {
               Años combinados
             </dt>
             <dd className="font-display text-lg md:text-2xl font-semibold text-light mt-1">
-              14+
+              18+
             </dd>
           </div>
           <div>
@@ -140,7 +155,7 @@ export default function Team() {
             description:
               "Equipo profesional de ingenieros especializados en servicios de ingeniería en Colombia",
             url: "https://torhanningenieriasas.com/#equipo",
-            numberOfItems: 2,
+            numberOfItems: 3,
             itemListElement: [
               {
                 "@type": "ListItem",
@@ -177,6 +192,27 @@ export default function Team() {
                     "Ingeniería Hidráulica",
                     "Gestión de Cuencas",
                     "Proyectos Públicos",
+                  ],
+                  worksFor: {
+                    "@type": "Organization",
+                    name: "Torhann Ingeniería S.A.S.",
+                  },
+                },
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                item: {
+                  "@type": "Person",
+                  name: "Gisell Alexa Roa Reyes",
+                  jobTitle: "Directora técnica de operaciones",
+                  description:
+                    "Ingeniera agroindustrial. Diplomado en líder de implementación en ISO 22000.",
+                  knowsAbout: [
+                    "Ingeniería Agroindustrial",
+                    "ISO 22000",
+                    "Operaciones técnicas",
+                    "Sistemas de gestión",
                   ],
                   worksFor: {
                     "@type": "Organization",

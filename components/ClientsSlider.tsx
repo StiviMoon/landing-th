@@ -5,7 +5,6 @@ import SectionHeading from "./SectionHeading";
 
 export default function ClientsSlider() {
   const clients = [
-    { name: "Agrosolar", logo: "/agro.png" },
     { name: "Pilis", logo: "/pill.png" },
     { name: "Almopan", logo: "/pan.jpg" },
   ];

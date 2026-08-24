@@ -15,12 +15,6 @@ export default function TestimonialsSlider() {
         "La consultoría es 10/10. El profesionalismo con que ejecutan los proyectos es excelente: la producción mejoró y los procesos de mis productos quedaron estandarizados.",
     },
     {
-      name: "Johana Romero Rojas",
-      role: "Propietaria, Agrosolar",
-      comment:
-        "El equipo me ha ayudado a tener control en recursos humanos. Recomiendo la consultoría y los servicios de Torhann por su profesionalismo y experiencia.",
-    },
-    {
       name: "Jerley Pimentel",
       role: "Propietario, El Trigal Fabricación S.A.S.",
       comment:
